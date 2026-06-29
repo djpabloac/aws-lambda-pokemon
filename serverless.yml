@@ -1,11 +1,9 @@
 service: aws-lambda-pokemon
-frameworkVersion: "3"
-
-useDotenv: true
+frameworkVersion: "4"
 
 provider:
   name: aws
-  runtime: nodejs18.x
+  runtime: nodejs22.x
   environment:
     POKEMON_API: ${env:POKEMON_API}
     DYNAMODB_TABLENAME: ${env:DYNAMODB_TABLENAME}
@@ -37,12 +35,13 @@ functions:
           path: /pokemon/{id}
 
 plugins:
-  - serverless-esbuild
   - serverless-offline
 
 custom:
   serverless-offline:
     httpPort: 9004
+
+build:
   esbuild:
     bundle: true
     minify: true
